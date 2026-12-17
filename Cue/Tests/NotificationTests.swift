@@ -38,7 +38,8 @@ struct NotificationPlannerTests {
 
     @Test func keepsTheSoonestWithinTheSystemLimit() {
         let shifts = (0..<40).map { i in
-            T.shift("s\(i)", start: "2026-12-18 07:00").with(start: T.at("2026-12-18 07:00").addingTimeInterval(Double(i) * 3600))
+            T.shift("s\(i)", start: "2026-12-18 07:00").with(
+                start: T.at("2026-12-18 07:00").addingTimeInterval(Double(i) * 3600))
         }
         let result = desired(shifts)
         #expect(result.count == NotificationPlanner.systemLimit)
@@ -48,7 +49,9 @@ struct NotificationPlannerTests {
 
 extension Shift {
     fileprivate func with(start: Date) -> Shift {
-        Shift(id: id, title: title, start: start, end: start.addingTimeInterval(3600), location: location, calendarName: calendarName)
+        Shift(
+            id: id, title: title, start: start, end: start.addingTimeInterval(3600), location: location,
+            calendarName: calendarName)
     }
 }
 
@@ -88,7 +91,9 @@ struct NotificationReconcilerTests {
     private let now = Date(timeIntervalSince1970: 1_800_000_000)
     private var clock: FixedClock { FixedClock(now) }
 
-    private func note(_ shift: String = "a", _ kind: CueNotificationKind = .leave, in seconds: TimeInterval = 3600) -> CueNotification {
+    private func note(_ shift: String = "a", _ kind: CueNotificationKind = .leave, in seconds: TimeInterval = 3600)
+        -> CueNotification
+    {
         CueNotification(shiftID: shift, kind: kind, title: "t", body: "b", date: now.addingTimeInterval(seconds))
     }
 

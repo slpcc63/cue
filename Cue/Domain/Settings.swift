@@ -59,7 +59,9 @@ public struct CueSettings: Codable, Equatable, Sendable {
     public func normalized() -> CueSettings {
         var copy = self
         if copy.places.isEmpty {
-            copy.places = [Place(id: defaultPlaceID, name: Self.firstPlaceName, commuteMinutes: Self.defaultCommuteMinutes)]
+            copy.places = [
+                Place(id: defaultPlaceID, name: Self.firstPlaceName, commuteMinutes: Self.defaultCommuteMinutes)
+            ]
         }
         if !copy.places.contains(where: { $0.id == copy.defaultPlaceID }) {
             copy.defaultPlaceID = copy.places[0].id
@@ -86,9 +88,13 @@ public struct CueSettings: Codable, Equatable, Sendable {
         let fallback = CueSettings.firstLaunch()
         shiftCalendarID = try values.decodeIfPresent(String.self, forKey: .shiftCalendarID)
         places = try values.decodeIfPresent([Place].self, forKey: .places) ?? fallback.places
-        defaultPlaceID = try values.decodeIfPresent(UUID.self, forKey: .defaultPlaceID) ?? places.first?.id ?? fallback.defaultPlaceID
-        prepBufferMinutes = try values.decodeIfPresent(Int.self, forKey: .prepBufferMinutes) ?? Self.defaultPrepBufferMinutes
-        wakeRunwayMinutes = try values.decodeIfPresent(Int.self, forKey: .wakeRunwayMinutes) ?? Self.defaultWakeRunwayMinutes
+        defaultPlaceID =
+            try values.decodeIfPresent(UUID.self, forKey: .defaultPlaceID) ?? places.first?.id
+            ?? fallback.defaultPlaceID
+        prepBufferMinutes =
+            try values.decodeIfPresent(Int.self, forKey: .prepBufferMinutes) ?? Self.defaultPrepBufferMinutes
+        wakeRunwayMinutes =
+            try values.decodeIfPresent(Int.self, forKey: .wakeRunwayMinutes) ?? Self.defaultWakeRunwayMinutes
     }
 }
 

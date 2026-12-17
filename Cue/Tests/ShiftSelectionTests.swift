@@ -10,7 +10,8 @@ struct ShiftSelectionTests {
 
     private func shift(_ id: String = "a", in seconds: TimeInterval = 86_400, title: String = "Shift") -> Shift {
         let start = now.addingTimeInterval(seconds)
-        return Shift(id: id, title: title, start: start, end: start.addingTimeInterval(8 * 3600), calendarName: "Work Shifts")
+        return Shift(
+            id: id, title: title, start: start, end: start.addingTimeInterval(8 * 3600), calendarName: "Work Shifts")
     }
 
     private func upcoming(_ shifts: [Shift]) -> [Shift] {
@@ -26,7 +27,8 @@ struct ShiftSelectionTests {
         let started = shift("started", in: -3600)
         let expired = shift("expired", in: -9 * 3600)
         let earlier = shift("earlier", in: 3000)
-        let a = shift("a"), b = shift("b")
+        let a = shift("a")
+        let b = shift("b")
         for _ in 0..<20 {
             #expect(upcoming([a, b, expired, earlier, started, a].shuffled()) == [earlier, a, b])
         }
@@ -39,12 +41,15 @@ struct ShiftSelectionTests {
     }
 
     @Test func monthRolloverOrdersAcrossBoundary() {
-        let sep = T.at("2026-09-30 17:00"), oct = T.at("2026-10-01 18:00")
+        let sep = T.at("2026-09-30 17:00")
+        let oct = T.at("2026-10-01 18:00")
         let a = Shift(id: "a", title: "s", start: sep, end: sep.addingTimeInterval(3600), calendarName: "W")
         let b = Shift(id: "b", title: "s", start: oct, end: oct.addingTimeInterval(3600), calendarName: "W")
         let early = T.at("2026-09-30 08:00")
         #expect(ShiftSelection.upcoming([b, a], now: early, through: oct.addingTimeInterval(86_400)) == [a, b])
-        #expect(ShiftSelection.upcoming([a, b], now: sep.addingTimeInterval(60), through: oct.addingTimeInterval(86_400)) == [b])
+        #expect(
+            ShiftSelection.upcoming([a, b], now: sep.addingTimeInterval(60), through: oct.addingTimeInterval(86_400))
+                == [b])
         #expect(ShiftSelection.upcoming([b], now: early, through: oct).isEmpty)
     }
 
@@ -56,8 +61,10 @@ struct ShiftSelectionTests {
                 end: start.addingTimeInterval(3600), isAllDay: allDay)
         }
         let shifts = ShiftSelection.shifts(
-            from: [record("shift", calendar: "work"), record("dentist", calendar: "personal"),
-                record("holiday", calendar: "work", allDay: true)],
+            from: [
+                record("shift", calendar: "work"), record("dentist", calendar: "personal"),
+                record("holiday", calendar: "work", allDay: true),
+            ],
             calendarID: "work")
         #expect(shifts.map(\.id) == ["shift"])
     }

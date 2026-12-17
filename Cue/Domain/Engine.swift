@@ -50,7 +50,7 @@ public struct EngineInput: Sendable {
 }
 
 /// Step 1's result: the facts Cue works from, cleaned up.
-public struct Observation: Equatable, Sendable {
+public struct EngineObservation: Equatable, Sendable {
     public let now: Date
     public let reading: CalendarReading
     public let settings: CueSettings
@@ -92,7 +92,7 @@ public struct Outcome: Equatable, Sendable {
 }
 
 public struct EngineOutput: Sendable {
-    public let observation: Observation
+    public let observation: EngineObservation
     public let beliefs: [Belief]
     public let unknowns: [Unknown]
     public let findings: [Finding]
@@ -140,13 +140,13 @@ public struct CueEngine: Sendable {
 
     // MARK: 1. Observe
 
-    public func observe(_ input: EngineInput) -> Observation {
+    public func observe(_ input: EngineInput) -> EngineObservation {
         let end = horizonEnd(from: input.now)
         var upcoming: [Shift] = []
         if case .shifts(let shifts) = input.reading {
             upcoming = ShiftSelection.upcoming(shifts, now: input.now, through: end)
         }
-        return Observation(
+        return EngineObservation(
             now: input.now, reading: input.reading, settings: input.settings.normalized(),
             horizonEnd: end, upcoming: upcoming)
     }
@@ -154,7 +154,7 @@ public struct CueEngine: Sendable {
     // MARK: 2. Update beliefs
 
     /// What Cue believes about the next shift, each with its source.
-    public func updateBeliefs(_ observation: Observation) -> [Belief] {
+    public func updateBeliefs(_ observation: EngineObservation) -> [Belief] {
         guard let shift = observation.upcoming.first else { return [] }
         let plan = LeavePlan(shift: shift, settings: observation.settings)
         let now = observation.now
@@ -185,7 +185,7 @@ public struct CueEngine: Sendable {
 
     // MARK: 3. Identify unknowns
 
-    public func identifyUnknowns(_ observation: Observation) -> [Unknown] {
+    public func identifyUnknowns(_ observation: EngineObservation) -> [Unknown] {
         switch observation.reading {
         case .accessNotRequested, .accessDenied:
             return [Unknown(question: "Can Cue read your calendar?", importance: .veryHigh)]
@@ -207,7 +207,7 @@ public struct CueEngine: Sendable {
 
     /// Every upcoming shift is a problem to solve: getting there on time.
     /// M1 detects no opportunities.
-    public func detect(_ observation: Observation) -> [Finding] {
+    public func detect(_ observation: EngineObservation) -> [Finding] {
         observation.upcoming.map { .shiftNeedsDeparture(LeavePlan(shift: $0, settings: observation.settings)) }
     }
 
@@ -236,7 +236,7 @@ public struct CueEngine: Sendable {
 
     // MARK: 7. Deliver one recommendation
 
-    public func deliver(_ observation: Observation, actions: [ScoredAction]) -> HomeCard {
+    public func deliver(_ observation: EngineObservation, actions: [ScoredAction]) -> HomeCard {
         switch observation.reading {
         case .accessNotRequested: return .allowCalendarAccess
         case .accessDenied: return .calendarAccessDenied

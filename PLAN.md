@@ -4,7 +4,49 @@ The full plan (product outline, decisions, roadmap) lives in the
 "Executive-Function Assistant — Product Plan & Roadmap" doc. This file is the
 in-repo checklist: updated at the end of every work session.
 
-## Current milestone: Phase 0 · Setup (Nov 16–22, 2026)
+## Current milestone: M1 · "You have to leave in 18 minutes" (Dec 7–20, 2026)
+
+Branch `m1`. Scope frozen on Dec 7; new ideas go to the Parking lot.
+
+Frozen scope:
+- Shift source: EventKit (iOS 17 full access). Shannon picks one calendar in
+  Settings; every timed event in it is a shift; other calendars and all-day events
+  are ignored. Reads 14 days ahead. Shifts keep their EventKit identity (event
+  identifier, plus occurrence start for repeating events).
+- Places: saved places with a name and a fixed commute. "Work" (10 min) is created
+  on first launch as the default place. An event uses a place when its location
+  contains the place's name (case-insensitive); otherwise the default, and the Why?
+  says so.
+- Settings: shift calendar, places and commutes, default place, prep buffer
+  (default 45 min), wake-up runway (default 10 min). On the phone only, behind a
+  repository protocol.
+- Leave math: leave = shift start − commute; get ready = leave − prep buffer;
+  wake = get ready − wake-up runway.
+- Engine skeleton: all 8 pipeline steps in the Domain layer, one action (Leave),
+  beliefs record their source, injected clock.
+- Home card, one thing at a time: evening before (from 5 PM) "Tomorrow 7:00 shift.
+  Set your alarm for 5:55."; shift day "Start getting ready at 6:05. Leave at
+  6:50."; "Leave in 18 minutes" countdown; "Leave now."; otherwise next shift and
+  wake time, or "No shifts in the next 14 days"; setup problems with a fix button.
+- Why?: event (title, date and time, calendar), place and commute (and whether it
+  was the default), prep buffer, wake-up runway, and the times they produce.
+- Two Time Sensitive notifications per shift ("Start getting ready", "Leave now"),
+  reconciled with stable identities on open, foreground, setting change and
+  calendar change. Settings shows "Last checked" and notifications queued.
+- Accepted limit: a shift added while Cue is closed gets notifications only when
+  Cue is next opened (no background refresh).
+
+Done when (Shannon ticks these on his phone):
+- [ ] For 5 real shifts, the leave time was within 5 minutes of what he'd have chosen
+- [ ] Why? shows the event, commute, prep buffer and wake-up runway it used
+- [ ] "Start getting ready" and "Leave now" both arrive with the phone locked
+- [ ] The evening before a shift, the home card tells him the right alarm time
+- [ ] An event in a different calendar is ignored
+
+If M1 runs past Dec 27 (50% over): cut (1) several places → one Work place, then
+(2) the evening card → wake time on the normal card. Don't extend.
+
+## Done: Phase 0 · Setup (Nov 16–22, 2026)
 
 - [x] Key decisions made (iPhone, Swift + SwiftUI, on-phone data, model adapter for AI, one repo, shifts in calendar, name: Cue; App Store name "Cue | Doxle", home-screen label "Cue")
 - [x] GitHub repo created (slpcc63/cue)
@@ -18,26 +60,15 @@ in-repo checklist: updated at the end of every work session.
 - [x] Build 0.0.1 (1) uploaded via the TestFlight script (2026-11-14, from `1ac5790`)
 - [x] Build 0.0.1 (1) processed and added to Owner Testing in App Store Connect > TestFlight
 - [x] Build 0.0.1 (2) with the approved icon uploaded via the TestFlight script (2026-11-16, from `07e00cc`)
-- [ ] Build 2 processed, added to Owner Testing, installed: approved app icon shows on the home screen: `assets/cue/cue-guiding-ribbon-v1.png` from the Branding folder (1254×1254 opaque RGB; scale to 1024×1024, no alpha, no rounded corners); home-screen label "Cue"
+- [x] Build 0.0.1 (2) installed with the approved icon (`assets/cue/cue-guiding-ribbon-v1.png`) on the home screen, label "Cue" (confirmed by Shannon 2026-12-07)
 - [x] Cue opens on Shannon's iPhone from TestFlight (build 1, placeholder icon; confirmed by Shannon 2026-11-16)
 
-## Then: Prism P1 · Reminders (Nov 23–29) and P2 · V0 hardening (Nov 30–Dec 6)
+Phase 0 is complete.
 
-One milestone at a time across both apps; Prism's V0 finishes first. See the Prism tab in the plan doc.
+## Done: Prism P1 · Reminders and P2 · V0 hardening
 
-## Next for Cue: M1 · "You have to leave in 18 minutes" (Dec 7–20)
-
-- Calendar reading (EventKit)
-- Saved places with a fixed commute time (Shannon walks/bikes 6–8 blocks; no live traffic)
-- Prep buffer
-- Decision engine skeleton: all 8 pipeline steps, one action (Leave)
-- One-thing home card + Why?
-- Notification when it's time to start getting ready
-
-Done when (Shannon ticks these on her phone):
-- [ ] For 5 real shifts, leave time within 5 minutes of what she'd have chosen
-- [ ] Why? shows the event, commute time and buffer
-- [ ] Notification arrives with the phone locked
+Prism P1 is complete, and Shannon signed off Prism V0 on 2026-12-07. See the Prism
+tab in the plan doc.
 
 ## Daybreak as a parts bin
 
@@ -93,7 +124,7 @@ Every belief records its source, so Prism can plug in later as a source.
   number raised to 2 on `main`.
 
 - 2026-11-16: Build 0.0.1 (1) processed and added to Owner Testing; Shannon
-  installed it from TestFlight and it opens on her iPhone. Phase 0's only open
+  installed it from TestFlight and it opens on his iPhone. Phase 0's only open
   item is the approved app icon.
 
 - 2026-11-16: Installed the approved Cue icon (`cue-guiding-ribbon-v1.png`, approved
@@ -101,25 +132,119 @@ Every belief records its source, so Prism can plug in later as a source.
   Branding edition: Doxle brand guide of 2026-11-16; no exceptions. `swift test`
   and the Release device build pass. Build 0.0.1 (2) archived from `07e00cc` and
   uploaded ("Upload succeeded", processing). Build number raised to 3 on `main`.
+- 2026-11-16: Store name changed to "Cue | Doxle". CLAUDE.md branding rule added (approved by Shannon).
+- 2026-12-07: Shannon confirmed build 0.0.1 (2) installed with the approved icon.
+  Phase 0 complete. Prism P1 complete; Prism V0 signed off by Shannon.
+- 2026-12-16/17: M1 started on branch `m1` (from clean `main` at `368bafb`).
+  Built the whole frozen scope:
+  - **Domain** (Foundation only): `CueClock` (injected time), `Shift` and
+    `ShiftSelection` (Daybreak's ordering start → end → title → identity, and dedupe
+    by identity; only timed events in the picked calendar), `Place`/`CueSettings`/
+    `SettingsRepository`, `PlaceMatcher`, `LeavePlan` (the leave math),
+    `NotificationPlanner` (two notifications per shift, stable IDs
+    `cue.shift.<identity>.get-ready|leave`, never in the past, soonest 64 kept),
+    `NotificationReconciler` (Daybreak's desired → cancel obsolete → verify →
+    schedule missing → verify, FIFO gate), `CueEngine` (8 steps; detect, score,
+    interrupt and deliver do real work; learn is an honest no-op), `HomeCard`
+    copy and `WhyExplanation`. Beliefs now record `settings` and `default` sources.
+  - **Persistence**: `UserDefaultsSettingsRepository` (JSON in UserDefaults).
+  - **Services**: `EventKitShiftSource` (full access, calendar picker, identity
+    from the calendar item identifier plus occurrence start for repeating events,
+    as Daybreak did), `UserNotificationScheduler` (Time Sensitive, absolute UTC
+    trigger), `NotificationPermissions`, foreground banner presenter.
+  - **App**: home card (one thing, Why?, fix buttons), Why? sheet, Settings
+    (calendar, places, default place, prep buffer, runway, notification state,
+    Last checked, notifications queued). Refresh on open/foreground, setting
+    change and `EKEventStoreChanged`. Permission is asked when Shannon picks the
+    shift calendar, or from Settings. Time Sensitive entitlement added
+    (`Cue/App/Cue.entitlements`); calendar usage text added.
+  - **Debug-only demo mode** (`DemoMode.swift`, not in Release): launch arguments
+    `-CueDemoNow`, `-CueDemoShift`, `-CueDemoReading`, `-CueDemoOpen` inject a
+    clock and fake shifts for simulator checks.
+  - Results: `swift test` passes (52 tests, 12 suites), including ported Daybreak
+    tests (identical refreshes, changed time, removal, past alerts, distinct
+    same-start events, midnight and month boundaries, concurrent refreshes) plus
+    the decided example (7:00 shift → wake 5:55, get ready 6:05, leave 6:50) and a
+    daylight-saving case. Debug simulator build and Release device build (unsigned)
+    pass; `swift-format lint` is clean. Checked every home card state in the iOS
+    27.2 simulator with an injected clock (next shift, evening, shift day, leave in
+    18 minutes, leave now, no shifts, allow access, access off, pick calendar,
+    calendar gone), plus Why?, Settings and dark mode.
+  - No TestFlight upload yet (waiting for Shannon's go-ahead). Build number is
+    still 3; the first M1 upload will be 0.0.1 (3).
+  - Branding: Doxle brand guide (Nov 16), style guide and design system edition
+    0.1, with the UI & Visual Polish Standards addendum (approved Dec 3). Applied:
+    the approved dark surfaces (#0F111A canvas, #161926 card), no borders,
+    monochrome SF Symbols, one primary button per card, single-line button labels.
+    Exceptions and gaps: light mode uses iOS system grouped colors because the
+    light values are still 0.1 proposals; buttons use the system accent (blue)
+    because no Cue action color is approved; system font (proposed default).
 
-## Handoff — where we left off (2026-11-16, late)
+## Handoff — where we left off (2026-12-17)
 
-State: build **0.0.1 (2)**, with the approved icon, was uploaded from `07e00cc`
-and Apple is processing it. `main` has the build number set to **3**. Builds 1
-and 2 are uploaded — never upload either again.
+State: branch `m1` has the full M1 scope, tested and building. It is **not** merged
+to `main` and not tagged; that happens only after Shannon ticks every done-when
+item. Build number is 3 (builds 1 and 2 are uploaded; never reuse them).
 
 Next steps, in order:
-1. **Shannon, in App Store Connect > Cue | Doxle > TestFlight:** once build 2 has
-   processed, answer any prompt and add it to Owner Testing.
-2. **Shannon:** update Cue from the TestFlight app, check the new icon on the
-   home screen (label "Cue"), and tick the icon item. That closes Phase 0.
-3. Then Prism P1 · Reminders (Nov 23–29), per the plan above.
+1. **Shannon:** say go-ahead for the TestFlight upload of 0.0.1 (3) from `m1`.
+2. **Claude:** upload with a new output path
+   (`/private/tmp/cue-testflight-0.0.1-3-upload`), then raise
+   `CURRENT_PROJECT_VERSION` to 4 (Debug and Release) and commit. The first signed
+   archive turns on the Time Sensitive Notifications capability for
+   `com.slpcc63.cue` through automatic signing; if signing refuses it, enable
+   "Time Sensitive Notifications" for the App ID in the developer portal and retry.
+3. **Shannon, in App Store Connect:** add build 3 to Owner Testing, install it.
+4. **Shannon:** follow the phone test script below and tick the five done-when
+   items over his next 5 real shifts.
 
-If processing fails: fix, commit, and upload build 3 with a new output path, e.g.
-`/private/tmp/cue-testflight-0.0.1-3-upload`. See `Docs/TestFlight.md`.
+Known limits (accepted): no background refresh, so a shift added while Cue is
+closed gets notifications when Cue is next opened. Cue does not ring an alarm.
+
+### Phone test script for Shannon
+
+Setup (once):
+1. Open Cue. Tap **Allow Calendar Access**, then **Allow Full Access**.
+2. Tap the gear (top right) to open Settings. Under **Shift calendar**, pick the
+   calendar that holds your shifts. When asked about notifications, tap **Allow**.
+3. Under **Places and commutes**, tap **Work** and set your real commute. Add other
+   places if you work in more than one (a shift uses a place when the event's
+   location contains its name).
+4. Check **Prep buffer** (45 min) and **Wake-up runway** (10 min); change them if
+   they don't fit you. Check that **Notifications** says On and **Time Sensitive**
+   says On.
+
+Test both notifications on a locked phone:
+1. In the Calendar app, add a test event to your **shift calendar** that starts
+   about 1 hour from now (for example 7:00 PM if it's now 6:00 PM). Not all-day.
+2. To get the first notification sooner, set **Prep buffer** to 15 min in Cue's
+   Settings. With a 10 min commute, "Start getting ready" comes 25 min before the
+   event and "Leave now" 10 min before.
+3. Open Cue. The card should say "Start getting ready at … Leave at …". Tap
+   **Why?** and check the event, commute, prep buffer and wake-up runway.
+4. In Settings > Status, **Notifications queued** should be at least 2 and **Last
+   checked** should be just now.
+5. Lock your phone and put it down. You should get "Start getting ready", then
+   "Leave now", on the lock screen.
+6. Afterwards, delete the test event and set Prep buffer back.
+
+Check that another calendar is ignored:
+1. Add an event in a **different** calendar (for example Home) starting in 2 hours.
+2. Open Cue. The card should not mention it, and Settings > Status should not count
+   new notifications for it.
+
+The evening before a real shift, after 5 PM, open Cue: the card should say
+"Tomorrow [time] shift. Set your alarm for [time]." Set that alarm in your alarm app.
+
+### Parking lot ideas (not built)
+
+- "Check now" button in Settings to refresh on demand.
+- Note on the home card when notifications are off (today only Settings shows it).
+- Show which calendar was checked on the "No shifts" card.
+- Pick up a shift added while Cue is closed (background refresh) — M4 or later.
 
 Notes for the next session:
 - Always prefix `swift test` / `xcodebuild` / the TestFlight script with
-  `DEVELOPER_DIR=/Applications/Xcode.app/Contents/Developer` (or run
-  `sudo xcode-select -s /Applications/Xcode.app` once).
-- 2026-11-16: Store name changed to "Cue | Doxle". CLAUDE.md branding rule added (approved by Shannon).
+  `DEVELOPER_DIR=/Applications/Xcode.app/Contents/Developer`.
+- In the simulator, wait ~15 s after relaunching before a screenshot; quicker
+  captures come out blank.

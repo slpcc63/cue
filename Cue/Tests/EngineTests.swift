@@ -26,7 +26,9 @@ struct HomeCardTests {
         #expect(card(at: "2026-12-17 17:00") == .evening(plan))
         #expect(card(at: "2026-12-17 23:59") == .evening(plan))
         let text = card(at: "2026-12-17 20:00").text(T.text, now: T.at("2026-12-17 20:00"))
-        #expect(text.headline == "Tomorrow \(T.text.time(shift.start)) shift. Set your alarm for \(T.text.time(plan.wake)).")
+        #expect(
+            text.headline == "Tomorrow \(T.text.time(shift.start)) shift. Set your alarm for \(T.text.time(plan.wake))."
+        )
         #expect(T.plain(T.text.time(plan.wake)) == "5:55 AM")
     }
 
@@ -56,7 +58,8 @@ struct HomeCardTests {
     @Test func afterShiftStartMovesToNextShiftOrNone() {
         #expect(card(at: "2026-12-18 07:00") == .noShifts)
         let next = T.shift("b", start: "2026-12-20 15:00")
-        let card = T.engine.run(EngineInput(now: T.at("2026-12-18 07:00"), reading: .shifts([shift, next]), settings: T.settings))
+        let card = T.engine.run(
+            EngineInput(now: T.at("2026-12-18 07:00"), reading: .shifts([shift, next]), settings: T.settings))
         #expect(card.recommendation == .nextShift(LeavePlan(shift: next, settings: T.settings)))
         #expect(HomeCard.noShifts.text(T.text, now: .now).headline == "No shifts in the next 14 days")
     }
@@ -65,7 +68,8 @@ struct HomeCardTests {
         // A 0:30 shift: wake 23:25 the day before. After wake, the evening card
         // would tell Shannon to set an alarm for a time already passed.
         let late = T.shift("late", start: "2026-12-19 00:30")
-        let card = T.engine.run(EngineInput(now: T.at("2026-12-18 23:30"), reading: .shifts([late]), settings: T.settings))
+        let card = T.engine.run(
+            EngineInput(now: T.at("2026-12-18 23:30"), reading: .shifts([late]), settings: T.settings))
         #expect(card.recommendation == .shiftDay(LeavePlan(shift: late, settings: T.settings)))
     }
 

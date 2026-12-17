@@ -141,7 +141,8 @@ public enum WhyExplanation {
             WhySection(
                 title: "Place",
                 rows: [
-                    WhyRow(label: "Place", value: plan.usedDefaultPlace ? "\(plan.place.name) (default)" : plan.place.name),
+                    WhyRow(
+                        label: "Place", value: plan.usedDefaultPlace ? "\(plan.place.name) (default)" : plan.place.name),
                     WhyRow(label: "Commute", value: t.shortMinutes(plan.commuteMinutes)),
                 ], note: placeNote),
             WhySection(

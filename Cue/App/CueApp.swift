@@ -1,63 +1,27 @@
 import CueDomain
+import CueServices
 import SwiftUI
+import UserNotifications
 
 @main struct CueApp: App {
+    @State private var model = AppModel.live()
+    @Environment(\.scenePhase) private var scenePhase
+    private let presenter = ForegroundNotificationPresenter()
+
+    init() {
+        UNUserNotificationCenter.current().delegate = presenter
+    }
+
     var body: some Scene {
         WindowGroup {
-            HomeView()
+            HomeView(model: model)
+                .task { model.observeCalendarChanges() }
         }
-    }
-}
-
-/// Phase 0 placeholder. In M1 this card is filled by the decision engine:
-/// one recommendation, plus a "Why?" that shows the beliefs behind it.
-struct HomeView: View {
-    var body: some View {
-        ScrollView {
-            VStack(alignment: .leading, spacing: 32) {
-                Text("Cue")
-                    .font(.largeTitle.bold())
-                NextCard(
-                    action: "Nothing to do yet.",
-                    detail: "This is Phase 0. In M1, this card will tell you when to leave for your next shift."
-                )
+        .onChange(of: scenePhase, initial: true) { _, phase in
+            // Opening Cue or bringing it to the foreground recomputes and reconciles.
+            if phase == .active {
+                Task { await model.refresh() }
             }
-            .padding(.horizontal, 24)
-            .padding(.top, 24)
-            .frame(maxWidth: .infinity, alignment: .leading)
         }
-        .background(Color(.systemGroupedBackground))
     }
-}
-
-struct NextCard: View {
-    let action: String
-    let detail: String
-
-    var body: some View {
-        VStack(alignment: .leading, spacing: 8) {
-            Text("NEXT")
-                .font(.caption.weight(.semibold))
-                .tracking(1.5)
-                .foregroundStyle(.secondary)
-            Text(action)
-                .font(.title2.weight(.semibold))
-            Text(detail)
-                .font(.subheadline)
-                .foregroundStyle(.secondary)
-                .padding(.top, 4)
-        }
-        .padding(24)
-        .frame(maxWidth: .infinity, alignment: .leading)
-        .background(
-            Color(.secondarySystemGroupedBackground),
-            in: RoundedRectangle(cornerRadius: 20, style: .continuous)
-        )
-        .shadow(color: .black.opacity(0.06), radius: 12, y: 4)
-        .accessibilityElement(children: .combine)
-    }
-}
-
-#Preview {
-    HomeView()
 }
