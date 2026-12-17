@@ -180,20 +180,22 @@ Every belief records its source, so Prism can plug in later as a source.
     light values are still 0.1 proposals; buttons use the system accent (blue)
     because no Cue action color is approved; system font (proposed default).
 
+- 2026-12-17: With Shannon's go-ahead, build 0.0.1 (3) archived from `ff86781` on
+  `m1` and uploaded ("Upload succeeded", processing). The signed app carries the
+  Time Sensitive entitlement (automatic signing enabled it; no portal step
+  needed). Build number raised to 4 on `m1`.
+
 ## Handoff — where we left off (2026-12-17)
 
 State: branch `m1` has the full M1 scope, tested and building. It is **not** merged
 to `main` and not tagged; that happens only after Shannon ticks every done-when
-item. Build number is 3 (builds 1 and 2 are uploaded; never reuse them).
+item. Build **0.0.1 (3)** was uploaded from `ff86781` and Apple is processing it.
+Build number on `m1` is now **4** (builds 1, 2 and 3 are uploaded; never reuse them).
 
 Next steps, in order:
-1. **Shannon:** say go-ahead for the TestFlight upload of 0.0.1 (3) from `m1`.
-2. **Claude:** upload with a new output path
-   (`/private/tmp/cue-testflight-0.0.1-3-upload`), then raise
-   `CURRENT_PROJECT_VERSION` to 4 (Debug and Release) and commit. The first signed
-   archive turns on the Time Sensitive Notifications capability for
-   `com.slpcc63.cue` through automatic signing; if signing refuses it, enable
-   "Time Sensitive Notifications" for the App ID in the developer portal and retry.
+1. Done: build 0.0.1 (3) uploaded; build number raised to 4.
+2. If processing fails: fix, commit, and upload build 4 with a new output path,
+   e.g. `/private/tmp/cue-testflight-0.0.1-4-upload`.
 3. **Shannon, in App Store Connect:** add build 3 to Owner Testing, install it.
 4. **Shannon:** follow the phone test script below and tick the five done-when
    items over his next 5 real shifts.
