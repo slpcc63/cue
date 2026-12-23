@@ -4,9 +4,16 @@ The full plan (product outline, decisions, roadmap) lives in the
 "Executive-Function Assistant — Product Plan & Roadmap" doc. This file is the
 in-repo checklist: updated at the end of every work session.
 
-## Current milestone: M1 · "You have to leave in 18 minutes" (Dec 7–20, 2026)
+## Now: Holiday buffer (Dec 21, 2026 – Jan 3, 2027)
 
-Branch `m1`. Scope frozen on Dec 7; new ideas go to the Parking lot.
+No new features: bug fixes only, or nothing. No milestone branch is open.
+Next milestone: M2 · Getting-ready plans (Jan 4–17). It starts with a design session
+with Shannon; don't open branch `m2` before he signs off that design.
+
+## Done: M1 · "You have to leave in 18 minutes" (Dec 7–20, 2026)
+
+Accepted by Shannon on 2026-12-23 with build 0.0.1 (3). Built on branch `m1`, merged
+to `main` and tagged `m1-done`. Scope was frozen on Dec 8.
 
 Frozen scope:
 - Shift source: EventKit (iOS 17 full access). Shannon picks one calendar in
@@ -36,12 +43,12 @@ Frozen scope:
 - Accepted limit: a shift added while Cue is closed gets notifications only when
   Cue is next opened (no background refresh).
 
-Done when (Shannon ticks these on his phone):
-- [ ] For 5 real shifts, the leave time was within 5 minutes of what he'd have chosen
-- [ ] Why? shows the event, commute, prep buffer and wake-up runway it used
-- [ ] "Start getting ready" and "Leave now" both arrive with the phone locked
-- [ ] The evening before a shift, the home card tells him the right alarm time
-- [ ] An event in a different calendar is ignored
+Done when (all five confirmed by Shannon on 2026-12-23):
+- [x] For 5 real shifts, the leave time was within 5 minutes of what he'd have chosen
+- [x] Why? shows the event, commute, prep buffer and wake-up runway it used
+- [x] "Start getting ready" and "Leave now" both arrive with the phone locked
+- [x] The evening before a shift, the home card tells him the right alarm time
+- [x] An event in a different calendar is ignored
 
 If M1 runs past Dec 27 (50% over): cut (1) several places → one Work place, then
 (2) the evening card → wake time on the normal card. Don't extend.
@@ -185,25 +192,30 @@ Every belief records its source, so Prism can plug in later as a source.
   Time Sensitive entitlement (automatic signing enabled it; no portal step
   needed). Build number raised to 4 on `m1`.
 
-## Handoff — where we left off (2026-12-17)
+- 2026-12-21: Prism and Cue ideas parked in a voice call; nothing built. Handoff:
+  `handoffs/2026-12-21-prism-queue-handoff.md` in the Cue project files.
+- 2026-12-23: Shannon confirmed M1 on his phone ("I've tested and verified everything
+  is passing"), in reply to the list of remaining M1 checks. All five done-when items
+  ticked; `m1` merged to `main` and tagged `m1-done`. The tag is not plain `m1`
+  because that name would clash with the branch. PLAN.md changes only: no code change,
+  no new build, tests not re-run.
 
-State: branch `m1` has the full M1 scope, tested and building. It is **not** merged
-to `main` and not tagged; that happens only after Shannon ticks every done-when
-item. Build **0.0.1 (3)** was uploaded from `ff86781` and Apple is processing it.
-Build number on `m1` is now **4** (builds 1, 2 and 3 are uploaded; never reuse them).
+## Handoff — where we left off (2026-12-23)
+
+State: M1 is done, merged to `main` and tagged `m1-done`. Build **0.0.1 (3)** is the
+accepted build. The next build number is **4** (builds 1, 2 and 3 are uploaded; never
+reuse them).
 
 Next steps, in order:
-1. Done: build 0.0.1 (3) uploaded; build number raised to 4.
-2. If processing fails: fix, commit, and upload build 4 with a new output path,
-   e.g. `/private/tmp/cue-testflight-0.0.1-4-upload`.
-3. **Shannon, in App Store Connect:** add build 3 to Owner Testing, install it.
-4. **Shannon:** follow the phone test script below and tick the five done-when
-   items over his next 5 real shifts.
+1. Until Jan 3: holiday buffer. Bug fixes only. Any fix needs Shannon's sign-off on
+   its design first (his rule, Dec 21).
+2. Before Jan 4: M2 design session with Shannon (an hour or less, only what M2 builds).
+3. Jan 4: freeze the M2 scope here and open branch `m2` from `main`.
 
 Known limits (accepted): no background refresh, so a shift added while Cue is
 closed gets notifications when Cue is next opened. Cue does not ring an alarm.
 
-### Phone test script for Shannon
+### M1 phone test script (kept for reference)
 
 Setup (once):
 1. Open Cue. Tap **Allow Calendar Access**, then **Allow Full Access**.
