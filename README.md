@@ -13,13 +13,14 @@ Cue decides what to do next. Prism can later become one of Cue's evidence source
 
 | Path | Contents |
 | --- | --- |
-| `Cue/Domain` | Core types (beliefs, confidence, unknowns). Foundation only. |
+| `Cue/Domain` | Beliefs, shifts, places, leave math, decision engine, notification planner and reconciler. Foundation only. |
+| `Cue/Persistence` | Phone-only settings storage behind the Domain's repository protocol |
+| `Cue/Services` | EventKit (shift calendar) and UserNotifications adapters |
 | `Cue/Tests` | Swift Testing suites |
-| `Cue/App` | iPhone app entry point and the placeholder "Next" card (SwiftUI) |
+| `Cue/App` | iPhone app (SwiftUI): home card, Why?, Settings |
 | `Cue.xcodeproj` | iPhone app target (`com.slpcc63.cue`), uses the local package |
 | `Scripts/archive-testflight.sh` | Signed Release archive and TestFlight upload ([Docs/TestFlight.md](Docs/TestFlight.md)) |
 
-Services, Persistence and Features targets arrive in M1.
 
 ## Test
 

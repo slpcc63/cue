@@ -52,5 +52,5 @@ phases:
     checkpoint: shannon-approval
 finalApproval:
   by: Shannon
-  requirements: [Every done-when box for the milestone ticked on her phone]
+  requirements: [Every done-when box for the milestone ticked on his phone]
 completionTarget: verified-publication

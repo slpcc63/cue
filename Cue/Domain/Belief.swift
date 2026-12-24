@@ -26,6 +26,10 @@ public enum BeliefSource: String, Hashable, Sendable, CaseIterable {
     case user
     /// Read from the phone's calendar.
     case calendar
+    /// A value the user chose in Cue's Settings.
+    case settings
+    /// A built-in default Cue used because nothing more specific was known.
+    case `default`
     /// Read from the phone's clock or sensors.
     case device
     /// Imported from Prism observations (Phase 2).
